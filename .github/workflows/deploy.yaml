@@ -1,0 +1,34 @@
+name: Express CI/CD Pipeline
+
+on : 
+  push : 
+    branches:
+      - main
+
+jobs :
+  deploy : 
+    runs-on: ubuntu-latest 
+
+    steps:
+      - name: Checkout reposatory
+        uses: actions/checkout@v4 
+
+      - name: Setup nodejs
+        uses: actions/node-setup@v4
+        with:
+          node-version: 18
+      
+      - name: install dependencies
+        run: npm install 
+
+      - name: build reposatory
+        run: npm run build 
+      
+      # - name: Deploy to VPS 
+      #   run: | 
+      #     ssh -ip- 
+      #     cd /app 
+      #     git pull origin main && 
+      #     npm install && 
+      #     pm2 restart express-app
+
