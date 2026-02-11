@@ -21,8 +21,8 @@ jobs :
       - name: install dependencies
         run: npm install 
 
-      - name: build reposatory
-        run: npm run build 
+      # - name: build reposatory
+      #   run: npm run build 
       
       # - name: Deploy to VPS 
       #   run: | 
